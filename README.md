@@ -172,6 +172,9 @@ python Scripts/visualize_data.py
 ### PyBullet Robot Simulation
 
 ![TeleOpLab Robot Simulation](data/images/robot_simulation.png)
+### Object Annotation Example
+
+![Annotated Robot Camera Image](data/images/robot_annotated.png)
 The project includes generated outputs such as:
 
 - Simulated robot camera images.
