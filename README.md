@@ -169,7 +169,9 @@ python Scripts/visualize_data.py
 ```
 
 ## Example Results
+### PyBullet Robot Simulation
 
+![TeleOpLab Robot Simulation](data/images/robot_simulation.png)
 The project includes generated outputs such as:
 
 - Simulated robot camera images.
