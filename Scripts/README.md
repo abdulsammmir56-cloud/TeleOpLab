@@ -1,69 +1,76 @@
+# TeleOpLab — Robotic Teleoperation, Perception & Data Labeling
 
-# TeleOpLab
-### Robotic Teleoperation, Perception & Data Labeling Platform
+TeleOpLab is a Python-based robotics simulation and data collection project developed using PyBullet. It simulates a Franka Panda robotic arm and explores key concepts in robotic teleoperation, RGB-D perception, point cloud processing, object annotation, and dataset quality validation.
 
-TeleOpLab is a Python-based robotics simulation and data collection project built using PyBullet.
+**Project type:** Robotics simulation and educational portfolio project  
+**Language:** Python  
+**Simulation:** PyBullet
 
-The project simulates a Franka Panda robotic arm and provides keyboard-based teleoperation, RGB-D camera capture, robot state recording, 3D point cloud generation, object annotation, and dataset quality validation.
+## Project Overview
 
-## Project Objectives
+The project provides a simulated robotic environment where users can control a seven-joint robotic arm, operate its gripper, interact with a simulated conveyor and cube, capture camera data, and process perception datasets.
 
-- Simulate a robotic manipulator in a physics environment.
-- Implement keyboard-based robot teleoperation.
-- Capture RGB and depth camera data.
-- Record robot joint states during operation.
-- Generate 3D point clouds from depth images.
-- Annotate objects using bounding boxes.
-- Validate annotation quality.
+The goal is to demonstrate a practical workflow combining robot control, simulated sensor data, and data labeling.
 
 ## Features
 
 ### 1. Robot Simulation
 - Franka Panda robotic arm.
 - PyBullet physics simulation.
-- Seven-joint control.
+- Seven controllable arm joints.
+- Simulated gripper.
 
 ### 2. Keyboard Teleoperation
 
-| Key | Robot Joint |
+| Key | Action |
 |---|---|
 | Q / A | Joint 1 |
-| W / S | Joint 2 |
+| I / K | Joint 2 |
 | E / D | Joint 3 |
 | R / F | Joint 4 |
-| T / G | Joint 5 |
+| T / B | Joint 5 |
 | Y / H | Joint 6 |
 | U / J | Joint 7 |
+| O | Open gripper |
+| P | Close gripper |
+| N | Reset robot |
+| X | Reset cube |
+| C | Capture camera images |
+| ESC | Exit simulation |
 
 ### 3. RGB-D Camera Capture
 - RGB image capture.
 - Depth image capture.
 - 640 × 480 image resolution.
+- Saved camera images for later processing.
 
-### 4. Robot Data Collection
-- Timestamped joint positions.
-- CSV-based data storage.
-- Seven joint measurements.
+### 4. Robot Data
+- Joint-position information.
+- Timestamped live robot-position data.
+- JSON and CSV project data files.
 
-### 5. 3D Point Cloud Generation
-- Depth-to-3D conversion.
-- RGB-colored point clouds.
+### 5. 3D Point Cloud Processing
+- Point cloud generation from simulated depth data.
+- RGB-colored point cloud output.
 - Open3D visualization.
 - PLY file export.
 
+*Note: The current point cloud is an approximate reconstruction from simulated camera data, not a calibrated metric reconstruction.*
+
 ### 6. Object Annotation
-- Manual bounding box annotation.
+- Manual bounding-box annotation.
 - Object labels.
 - JSON annotation export.
 
 ### 7. Dataset Quality Validation
 - Annotation field validation.
-- Bounding box boundary checks.
-- Quality report generation.
+- Bounding-box boundary checks.
+- Valid and invalid annotation counts.
+- JSON quality report generation.
 
 ## Technologies Used
 
-- Python
+- Python 3.11
 - PyBullet
 - NumPy
 - Pillow
@@ -84,18 +91,21 @@ TeleOpLab/
 │   ├── pointclouds/
 │   └── robot_data.csv
 │
-├── scripts/
+├── Reports/
+│   ├── quality_report.json
+│   └── joint_movement.png
+│
+├── Scripts/
 │   ├── robot_test.py
 │   ├── generate_pointcloud.py
 │   ├── annotate_objects.py
 │   ├── check_dataset.py
-│   └── visualize_data.py
-│
-├── reports/
-│   ├── quality_report.json
-│   └── joint_movement.png
+│   ├── visualize_data.py
+│   ├── camera_worker.py
+│   └── side_camera_viewer.py
 │
 ├── .gitignore
+├── requirements.txt
 └── README.md
 ```
 
@@ -103,84 +113,97 @@ TeleOpLab/
 
 Clone the repository:
 
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+```powershell
+git clone https://github.com/abdulsammmir56-cloud/TeleOpLab.git
 cd TeleOpLab
 ```
 
 Create a virtual environment:
 
-```bash
+```powershell
 python -m venv .venv
 ```
 
-Activate it on Windows:
+Activate it on Windows PowerShell:
 
 ```powershell
-.venv\Scripts\activate
+.venv\Scripts\Activate.ps1
 ```
 
-Install dependencies:
+Install the project dependencies:
 
-```bash
-pip install pybullet numpy pillow open3d opencv-python pandas matplotlib
+```powershell
+pip install -r requirements.txt
 ```
 
 ## How to Run
 
 Start the robot simulation:
 
-```bash
-python scripts/robot_test.py
+```powershell
+python Scripts/robot_test.py
 ```
 
 Generate a 3D point cloud:
 
-```bash
-python scripts/generate_pointcloud.py
+```powershell
+python Scripts/generate_pointcloud.py
 ```
 
 Annotate objects:
 
-```bash
-python scripts/annotate_objects.py
+```powershell
+python Scripts/annotate_objects.py
 ```
 
 Validate the dataset:
 
-```bash
-python scripts/check_dataset.py
+```powershell
+python Scripts/check_dataset.py
 ```
 
 Visualize robot joint movements:
 
-```bash
-python scripts/visualize_data.py
+```powershell
+python Scripts/visualize_data.py
 ```
+
+## Example Results
+
+The project includes generated outputs such as:
+
+- Simulated robot camera images.
+- Depth images.
+- Annotated object images.
+- JSON annotation data.
+- Colored 3D point cloud.
+- Dataset quality report.
+- Robot joint movement visualization.
 
 ## Skills Demonstrated
 
-- Robotic simulation
-- Robot teleoperation
-- Joint-space control
-- RGB-D perception
-- 3D point cloud processing
-- Computer vision
-- Object annotation
-- Dataset quality assurance
-- Python programming
-- Data visualization
+- Robotic simulation.
+- Keyboard-based teleoperation.
+- Joint-space control.
+- RGB-D camera data processing.
+- 3D point cloud generation.
+- Computer vision.
+- Object annotation.
+- Dataset quality assurance.
+- Python programming.
+- Data visualization.
 
 ## Future Improvements
 
 - Cartesian end-effector control using inverse kinematics.
 - Automated object detection.
+- Improved camera calibration and point cloud reconstruction.
 - Synchronized RGB-D and robot-state recording.
 - More advanced dataset validation.
 - ROS 2 integration.
 
 ## Project Status
 
-Core simulation, teleoperation, image capture, point cloud generation, annotation, and dataset validation implemented.
+The core simulation, keyboard teleoperation, gripper control, camera capture, point cloud generation, object annotation, and dataset quality validation have been implemented and tested in simulation.
 
-This is a simulation-based educational project and does not control physical robot hardware.
+This is a simulation-based educational project. It does not control physical robot hardware.
