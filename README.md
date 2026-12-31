@@ -175,6 +175,17 @@ python Scripts/visualize_data.py
 ### Object Annotation Example
 
 ![Annotated Robot Camera Image](data/images/robot_annotated.png)
+### Dataset Quality Validation
+
+The annotation quality checker successfully validated the project dataset.
+
+| Metric | Result |
+|---|---:|
+| Image resolution | 640 × 480 |
+| Total annotations | 1 |
+| Valid annotations | 1 |
+| Invalid annotations | 0 |
+| Validation status | PASSED |
 The project includes generated outputs such as:
 
 - Simulated robot camera images.
