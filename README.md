@@ -176,7 +176,9 @@ python Scripts/visualize_data.py
 
 ![Annotated Robot Camera Image](data/images/robot_annotated.png)
 ### Dataset Quality Validation
+### Project Demonstration
 
+[Watch or download the TeleOpLab Demo Video](data/TeleOpLab_Demo.mp4)
 The annotation quality checker successfully validated the project dataset.
 
 | Metric | Result |
