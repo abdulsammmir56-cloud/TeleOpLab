@@ -1,0 +1,6 @@
+﻿.venv/
+.vscode/
+__pycache__/
+*.pyc
+timings_*.json
+0_VRDemoSettings.txt

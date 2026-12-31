@@ -1,0 +1,17 @@
+# Python virtual environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# VS Code settings
+.vscode/
+
+# Temporary simulation files
+timings_*.json
+0_VRDemoSettings.txt
+
+# Generated temporary files
+*.tmp
+
+# Keep project data and reports
